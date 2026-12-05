@@ -46,12 +46,38 @@ export interface QuestionType {
   questions: Questions[];
 }
 
+type PriceType = 'fixed' | 'starting_from' | 'per_head' | 'range';
+
+interface PackageAddon {
+  name: string;
+  price: number;
+  price_type?: PriceType;
+}
+
 interface Package {
   name: string;
   details: string;
   price: number;
   booking_price: number;
   createdAt: string;
+  id?: string | number;
+  group_id?: string | number | null;
+  price_type?: PriceType;
+  price_max?: number;
+  inclusions?: string[];
+  addons?: PackageAddon[];
+  images?: string[];
+  is_popular?: boolean;
+  sort_order?: number;
+}
+
+interface PackageGroup {
+  id: string | number;
+  name: string;
+  description?: string;
+  image?: string;
+  sort_order?: number;
+  packages: Package[];
 }
 
 interface VendorAlbumMedia {
@@ -76,6 +102,7 @@ interface LockedDate {
 interface VendorDetailResult {
   vendorDetails: VendorDetails;
   packages: Package[];
+  packageGroups?: PackageGroup[];
   vendorAlbums: VendorAlbum[];
   lockedDates: LockedDate[];
 }
@@ -139,3 +166,15 @@ interface VendorSearchResult {
   address: AddressSearch;
   vendorCategory: string;
 }
+
+export type {
+  Package,
+  PackageGroup,
+  PackageAddon,
+  PriceType,
+  VendorDetailResult,
+  VendorDetails,
+  VendorAlbum,
+  VendorAlbumMedia,
+  LockedDate,
+};

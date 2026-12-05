@@ -22,6 +22,8 @@ import {
   PrivacyPolicy,
   Cities,
   Budget,
+  PackageGroupScreen,
+  PackageDetail,
 } from '../screens';
 import { navigationRef } from './navigationService';
 
@@ -140,6 +142,16 @@ function MainNavigator() {
           />
           <Stack.Screen name="Cities" component={Cities} options={options} />
           <Stack.Screen name="Budget" component={Budget} options={options} />
+          <Stack.Screen
+            name="PackageGroupScreen"
+            component={PackageGroupScreen}
+            options={options}
+          />
+          <Stack.Screen
+            name="PackageDetail"
+            component={PackageDetail}
+            options={options}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </View>

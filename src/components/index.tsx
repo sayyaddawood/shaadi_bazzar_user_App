@@ -13,6 +13,7 @@ export { default as VenueItem } from './venue/VenueItem'
 export { default as SearchVenueItem } from './venue/SearchVenueItem'
 export { default as AlbumItem } from './venue/AlbumItem'
 export { default as SocialLinks } from './venue/SocialLinks'
+export { PackagesSection } from './venue/packages'
 export { default as VenueDashboardItem } from './venue/VenueDashboardItem'
 
 export { default as HomeHeader } from './home/HomeHeader'

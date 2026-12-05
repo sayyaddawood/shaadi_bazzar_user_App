@@ -26,6 +26,8 @@ export {default as WriteReview} from './venue/WriteReview';
 export {default as CheckAvailability} from './venue/CheckAvailability';
 export {default as ViewAllAlbums} from './venue/album/ViewAllAlbums';
 export {default as AlbumGallery} from './venue/album/AlbumGallery';
+export {default as PackageGroupScreen} from './venue/PackageGroupScreen';
+export {default as PackageDetail} from './venue/PackageDetail';
 
 // ... settings
 export {default as UserSettings} from './settings/UserSettings';
