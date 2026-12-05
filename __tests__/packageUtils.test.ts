@@ -101,10 +101,83 @@ describe('processPackagesData', () => {
     expect(result.ungroupedPackages).toHaveLength(1);
   });
 
-  it('shows single group packages directly when <= 3 packages', () => {
+  it('inlines single group with ≤3 packages when no ungrouped packages exist', () => {
     const result = processPackagesData(mockSingleGroupPackages, mockSingleGroup);
     expect(result.groups).toHaveLength(1);
+    expect(result.ungroupedPackages).toHaveLength(0);
     expect(result.shouldShowGroupsDirectly).toBe(true);
+  });
+
+  it('shows group card when single group ≤3 packages but ungrouped packages exist (vendor 136 shape)', () => {
+    const ungroupedPackages = Array.from({length: 9}, (_, i) => ({
+      id: `ungrouped-${i}`,
+      name: `Ungrouped Package ${i + 1}`,
+      details: '',
+      price: 10000 + i * 1000,
+      booking_price: 1000,
+      createdAt: '',
+      group_id: null,
+    }));
+    const groupedPackages = [
+      {
+        id: 'grouped-1',
+        name: 'Group Package 1',
+        details: '',
+        price: 5000,
+        booking_price: 500,
+        createdAt: '',
+        group_id: 'grp-aa',
+      },
+      {
+        id: 'grouped-2',
+        name: 'Group Package 2',
+        details: '',
+        price: 6000,
+        booking_price: 600,
+        createdAt: '',
+        group_id: 'grp-aa',
+      },
+    ];
+    const allPackages = [...ungroupedPackages, ...groupedPackages];
+    const groups = [
+      {
+        id: 'grp-aa',
+        name: 'aa',
+        sort_order: 1,
+        packages: groupedPackages,
+      },
+    ];
+
+    const result = processPackagesData(allPackages, groups);
+    expect(result.ungroupedPackages).toHaveLength(9);
+    expect(result.groups).toHaveLength(1);
+    expect(result.groups[0].packages).toHaveLength(2);
+    expect(result.shouldShowGroupsDirectly).toBe(false);
+  });
+
+  it('shows group card when single group has >3 packages', () => {
+    const fourPackages = Array.from({length: 4}, (_, i) => ({
+      id: `pkg-${i}`,
+      name: `Package ${i + 1}`,
+      details: '',
+      price: 10000,
+      booking_price: 1000,
+      createdAt: '',
+      group_id: 'grp-big',
+    }));
+    const groups = [
+      {
+        id: 'grp-big',
+        name: 'Big Group',
+        sort_order: 1,
+        packages: fourPackages,
+      },
+    ];
+
+    const result = processPackagesData(fourPackages, groups);
+    expect(result.groups).toHaveLength(1);
+    expect(result.ungroupedPackages).toHaveLength(0);
+    expect(result.shouldShowGroupsDirectly).toBe(false);
   });
 
   it('deduplicates packages that appear in both flat list and groups', () => {

@@ -88,7 +88,7 @@ export const processPackagesData = (
   );
 
   const shouldShowGroupsDirectly =
-    groups.length === 1 && groups[0].packages.length <= 3;
+    groups.length === 1 && groups[0].packages.length <= 3 && sortedUngrouped.length === 0;
 
   return {
     ungroupedPackages: sortedUngrouped,
