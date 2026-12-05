@@ -1,5 +1,6 @@
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {Vendor} from '../models/RequestTypes';
+import {Package, PackageGroup} from '../models/VendorDetailsType';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -22,6 +23,20 @@ export type RootStackParamList = {
   SendMessage: {
     vendorPhone: string;
     venueId: string;
+    prefillDetails?: string;
+  };
+  PackageGroupScreen: {
+    group: PackageGroup;
+    vendorName?: string;
+    vendorId?: string;
+    vendorPhone?: string;
+  };
+  PackageDetail: {
+    package: Package;
+    groupName?: string;
+    vendorName?: string;
+    vendorId?: string;
+    vendorPhone?: string;
   };
   AlbumListing: {
     list: VendorAlbumMedia[];

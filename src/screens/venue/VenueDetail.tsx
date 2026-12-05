@@ -5,7 +5,7 @@ import {
   Header,
   ImageSlider,
   PrimaryInfo,
-  PriceInfo,
+  PackagesSection,
   Reviews,
   Album,
   Loader,
@@ -74,7 +74,15 @@ const VenueDetail = () => {
                       )}
                       <SocialLinks {...{...data?.vendorDetails}} />
 
-                      {data?.packages && <PriceInfo info={data?.packages} />}
+                      {data?.packages && (
+                        <PackagesSection
+                          packages={data.packages}
+                          packageGroups={data.packageGroups}
+                          vendorName={data.vendorDetails?.business_name}
+                          vendorId={data.vendorDetails?.id?.toString()}
+                          vendorPhone={data.vendorDetails?.business_phone}
+                        />
+                      )}
                       <Album {...{id}} />
 
 

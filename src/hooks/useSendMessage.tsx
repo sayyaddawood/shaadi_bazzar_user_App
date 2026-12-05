@@ -12,7 +12,7 @@ const useSendMessage = () => {
   const {goBackWithAlert} = useNavigationHook();
   const {goToWhatsapp} = useHelper();
   const {onSendLeads, isLoading} = useLeads();
-  const {vendorPhone, venueId} = useRouteHook({
+  const {vendorPhone, venueId, prefillDetails} = useRouteHook({
     screenName: 'SendMessage',
   }).params;
 
@@ -22,7 +22,7 @@ const useSendMessage = () => {
       phone: global.userInfo.phone,
       email: '',
       date: '',
-      details: '',
+      details: prefillDetails || '',
     },
     validationSchema: sendMessageSchema,
     onSubmit: async values => {
